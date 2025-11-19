@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { AppComponent } from './app.component';
 import { HeaderComponent } from './controller/header/header.component';
 import { FooterComponent } from './controller/footer/footer.component';
@@ -40,8 +40,10 @@ import { MedicinePaymentComponent } from './controller/medicine-payment/medicine
 import { PharmasistBilingComponent } from './controller/pharmasist-biling/pharmasist-biling.component';
 import { ReportComponent } from './Admin Dashboard/report/report.component';
 import { AdminDashboardComponent } from './Admin Dashboard/admin-dashboard/admin-dashboard.component';
-import { NgChartsModule } from 'ng2-charts';
 import { UserProfileComponent } from './Blank/user-profile/user-profile.component';
+import { AuthInterceptor } from 'src/interceptors/auth.interceptor';
+import { NgChartsModule } from 'ng2-charts';
+
 
 
 
@@ -94,10 +96,11 @@ import { UserProfileComponent } from './Blank/user-profile/user-profile.componen
     ReactiveFormsModule,
     HttpClientModule,
     NgChartsModule,
-
    
   ],
-  providers: [],
+  providers: [
+    { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
